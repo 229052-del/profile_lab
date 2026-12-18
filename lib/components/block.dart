@@ -4,35 +4,44 @@ import 'package:flutter/material.dart';
 class Block extends StatelessWidget {
   const Block(
     this.title,
-    this.image, {
+    this.image,
+    this.description, {
     super.key,
     required this.colour,
-    this.number = 0,
   });
 
   final String title;
   final String image;
+  final String description;
   final Color colour;
-  final int number;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: const BoxDecoration(
-        color: Colors.yellowAccent,
+      decoration: BoxDecoration(
+        color: colour,
+        borderRadius: BorderRadius.circular(16),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Image.asset(
             image,
-            width: 50,
+            width: 99,
+            height: 99,
+            fit: BoxFit.cover,
           ),
           const SizedBox(height: 10),
-          Text(title),
+          Text(
+            title,
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 16,
+            ),
+          ),
           const SizedBox(height: 10),
-          Text("$number"),
+          Text(description),
         ],
       ),
     );

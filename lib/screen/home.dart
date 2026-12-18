@@ -4,19 +4,17 @@ import 'package:profile_lab/components/block.dart';
 import 'package:profile_lab/components/mood_selector.dart';
 
 class HomePage extends StatelessWidget {
-  final bool isDarkMode;
-  final void Function() onToggleTheme;
-  final Widget someBar;
-
   const HomePage({
     super.key,
     required this.isDarkMode,
     required this.onToggleTheme,
-    required this.someBar,
   });
 
+  final bool isDarkMode;
+  final void Function() onToggleTheme;
+
   void doSomething() {
-    debugPrint("Bla bla");
+    debugPrint("Bla bla bla");
   }
 
   @override
@@ -43,6 +41,14 @@ class HomePage extends StatelessWidget {
           child: Column(
             children: [
               const SizedBox(height: 20),
+              const Text(
+                "Welcome",
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 10),
               ClipOval(
                 child: Image.asset(
                   'assets/images/Diven.png',
@@ -56,39 +62,48 @@ class HomePage extends StatelessWidget {
                 "Diven",
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: 30,
+                  fontSize: 32,
                 ),
               ),
+              const SizedBox(height: 10),
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 14,
-                  vertical: 6,
+                  vertical: 10,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.grey,
-                  borderRadius: BorderRadius.circular(88.888),
+                  color: Colors.blue,
+                  borderRadius: BorderRadius.circular(88.88),
                 ),
                 child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.school, size: 17, color: Colors.yellow),
+                    Icon(
+                      Icons.school,
+                      size: 17,
+                      color: Colors.white,
+                    ),
                     SizedBox(width: 4),
                     Text(
                       "Student",
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        fontSize: 15,
+                      ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 40),
-              const MoodSelector(),
-              const SizedBox(height: 40),
+              const SizedBox(height: 20),
+
+              // Profile information blocks
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final count =
-                        constraints.maxWidth < 400 ? 2 : 4;
+                        constraints.maxWidth < 400 ? 1 : 3;
 
                     return GridView.count(
                       crossAxisCount: count,
@@ -97,26 +112,24 @@ class HomePage extends StatelessWidget {
                           const NeverScrollableScrollPhysics(),
                       crossAxisSpacing: 10,
                       mainAxisSpacing: 10,
+                      childAspectRatio: 0.9,
                       children: const [
                         Block(
-                          "some title",
+                          "Profile",
                           "assets/images/Diven.png",
-                          colour: Colors.green,
-                          number: 19,
-                        ),
-                        Block(
-                          "some dummy text",
-                          "assets/images/Diven.png",
-                          colour: Colors.green,
-                        ),
-                        Block(
-                          "bla bla bla",
-                          "assets/images/Diven.png",
+                          "Software Engineering Student",
                           colour: Colors.blue,
                         ),
                         Block(
-                          "bla bla bla",
+                          "Education",
                           "assets/images/Diven.png",
+                          "Bachelor of Software Engineering",
+                          colour: Colors.green,
+                        ),
+                        Block(
+                          "Student Life",
+                          "assets/images/Diven.png",
+                          "Learning and growing every day",
                           colour: Colors.purpleAccent,
                         ),
                       ],
@@ -124,12 +137,14 @@ class HomePage extends StatelessWidget {
                   },
                 ),
               ),
+
+              const SizedBox(height: 20),
+              const MoodSelector(),
               const SizedBox(height: 20),
             ],
           ),
         ),
       ),
-      bottomNavigationBar: someBar,
     );
   }
 }

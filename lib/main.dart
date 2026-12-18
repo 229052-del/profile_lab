@@ -15,39 +15,13 @@ class Towa extends StatefulWidget {
 
 class _TowaState extends State<Towa> {
   ThemeMode _themeMode = ThemeMode.light;
-  int _selectedIndex = 0;
 
   void _toggleTheme() {
     setState(() {
-      if (_themeMode == ThemeMode.light) {
-        _themeMode = ThemeMode.dark;
-      } else {
-        _themeMode = ThemeMode.light;
-      }
+      _themeMode = _themeMode == ThemeMode.light
+          ? ThemeMode.dark
+          : ThemeMode.light;
     });
-  }
-
-  void _onNavigationTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
-
-  BottomNavigationBar _bottomNavigationBar() {
-    return BottomNavigationBar(
-      currentIndex: _selectedIndex,
-      onTap: _onNavigationTapped,
-      items: const [
-        BottomNavigationBarItem(
-          icon: Icon(Icons.home),
-          label: 'Home',
-        ),
-        BottomNavigationBarItem(
-          icon: Icon(Icons.star),
-          label: 'Favourite',
-        ),
-      ],
-    );
   }
 
   @override
@@ -60,7 +34,6 @@ class _TowaState extends State<Towa> {
       home: HomePage(
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
-        someBar: _bottomNavigationBar(),
       ),
     );
   }
