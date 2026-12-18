@@ -1,6 +1,5 @@
 
 import 'package:flutter/material.dart';
-
 import 'package:profile_lab/screen/home.dart';
 
 void main() {
@@ -16,6 +15,7 @@ class Towa extends StatefulWidget {
 
 class _TowaState extends State<Towa> {
   ThemeMode _themeMode = ThemeMode.light;
+  int _selectedIndex = 0;
 
   void _toggleTheme() {
     setState(() {
@@ -25,6 +25,29 @@ class _TowaState extends State<Towa> {
         _themeMode = ThemeMode.light;
       }
     });
+  }
+
+  void _onNavigationTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  BottomNavigationBar _bottomNavigationBar() {
+    return BottomNavigationBar(
+      currentIndex: _selectedIndex,
+      onTap: _onNavigationTapped,
+      items: const [
+        BottomNavigationBarItem(
+          icon: Icon(Icons.home),
+          label: 'Home',
+        ),
+        BottomNavigationBarItem(
+          icon: Icon(Icons.star),
+          label: 'Favourite',
+        ),
+      ],
+    );
   }
 
   @override
@@ -37,6 +60,7 @@ class _TowaState extends State<Towa> {
       home: HomePage(
         isDarkMode: _themeMode == ThemeMode.dark,
         onToggleTheme: _toggleTheme,
+        someBar: _bottomNavigationBar(),
       ),
     );
   }
